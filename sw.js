@@ -1,14 +1,10 @@
-const CACHE_NAME = "pixel-party-v7";
+const CACHE_NAME = "pixelgamehub-v1";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./script.js",
   "./Logo.png",
-  "./images/super-mario-bros.png",
-  "./images/super-mario-bros-3.png",
-  "./games/Super%20Mario%20Bros.%20.nes",
-  "./games/Super%20Mario%20Bros.%203%20(USA)%20(Rev%201).nes",
 ];
 
 self.addEventListener("install", (event) => {
@@ -34,7 +30,10 @@ self.addEventListener("activate", (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key.startsWith("pixel-party-") && key !== CACHE_NAME)
+            .filter((key) =>
+              (key.startsWith("pixel-party-") || key.startsWith("pixelgamehub-")) &&
+              key !== CACHE_NAME
+            )
             .map((key) => caches.delete(key)),
         ),
       )
