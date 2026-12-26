@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="Logo.png" sizes="64x64" />
+    <title>Pixel Party - 好玩遊戲庫</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="stars" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Pixel Party 首頁">
+        <span class="brand-icon" aria-hidden="true">
+          <img class="brand-logo" src="Logo.png" alt="" width="512" height="512" />
+        </span>
+        <span class="brand-text">PIXEL PARTY</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主要導覽">
+        <button class="nav-link active" type="button" data-nav="home">熱門遊戲</button>
+        <button class="nav-link" type="button" data-nav="favorites">
+          我的收藏 <span class="nav-count" id="favoriteCount">0</span>
+        </button>
+      </nav>
+
+      <label class="search-box" for="searchInput">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m21 21-4.35-4.35m2.35-5.15a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z" />
+        </svg>
+        <input id="searchInput" type="search" placeholder="搜尋遊戲..." autocomplete="off" />
+      </label>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="eyebrow">WEEKLY PICK</p>
+          <h1 id="heroTitle">今天玩什麼？</h1>
+          <p>收集最有趣的像素小遊戲，一鍵開玩！</p>
+          <button class="primary-button" id="randomButton" type="button">
+            <span>隨機開玩</span>
+            <span class="dice" aria-hidden="true">🎲</span>
+          </button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="cloud cloud-a"></div>
+          <div class="cloud cloud-b"></div>
+          <div class="floating-island">
+            <div class="island-top"></div>
+            <div class="island-tree tree-a"></div>
+            <div class="island-tree tree-b"></div>
+            <div class="island-cabin">
+              <div class="roof"></div>
+              <div class="door"></div>
+            </div>
+            <div class="island-bottom"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="library" aria-labelledby="libraryTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">EXPLORE GAMES</p>
+            <h2 id="libraryTitle">熱門遊戲</h2>
+          </div>
+          <button class="filter-toggle" id="filterToggle" type="button" aria-expanded="false">
+            篩選
+            <span aria-hidden="true">▼</span>
+          </button>
+        </div>
+
+        <div class="categories" id="categories" aria-label="遊戲分類">
+          <button class="category active" type="button" data-category="全部">全部</button>
+          <button class="category" type="button" data-category="Nintendo Entertainment System">NES</button>
+        </div>
+
+        <div class="game-grid" id="gameGrid"></div>
+        <p class="empty-state" id="emptyState" hidden>找不到符合的遊戲 😢</p>
+      </section>
+    </main>
+
+    <dialog class="game-modal" id="gameModal">
+      <button class="modal-close" id="modalClose" type="button" aria-label="關閉">×</button>
+      <div class="modal-art" id="modalArt"></div>
+      <div class="modal-content">
+        <span class="modal-category" id="modalCategory"></span>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDescription"></p>
+        <input class="rom-input" id="romInput" type="file" hidden />
+        <button class="primary-button rom-button" id="romButton" type="button">選擇 ROM</button>
+        <button class="primary-button play-now" id="playNowButton" type="button">開始遊戲</button>
+        <div class="touch-controls" id="touchControls" aria-label="遊戲方向控制" hidden>
+          <button type="button" data-direction="up" aria-label="向上">▲</button>
+          <button type="button" data-direction="left" aria-label="向左">◀</button>
+          <button type="button" data-direction="down" aria-label="向下">▼</button>
+          <button type="button" data-direction="right" aria-label="向右">▶</button>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
