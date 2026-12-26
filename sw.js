@@ -1,4 +1,4 @@
-const CACHE_NAME = "pixelgamehub-v1";
+const CACHE_NAME = "pixelgamehub-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",

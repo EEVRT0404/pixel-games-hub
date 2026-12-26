@@ -40,6 +40,20 @@ const games = [
     players: "ROM",
     theme: "emulator-nes",
     description: "Super Mario Bros. 2（NES）。載入原始遊戲或選擇其他授權 NES ROM。",
+  },
+  {
+    id: 4,
+    title: "Super Mario All-Stars",
+    imageUrl: "images/super-mario-all-stars.png",
+    route: "game-o-sfc-smas",
+    category: "Super Famicom / Super Nintendo",
+    core: "snes",
+    accept: ".sfc,.smc,.zip",
+    romUrl: "games/Super%20Mario%20All-Stars%20(USA).sfc",
+    rating: 4.0,
+    players: "ROM",
+    theme: "emulator-sfc",
+    description: "Super Mario All-Stars（SFC）。載入原始遊戲或選擇其他授權 SFC ROM。",
   }
 
 ];
@@ -233,7 +247,7 @@ function loadEmulator(game, romUrl) {
 
   window.EJS_player = "#emulatorPlayer";
   window.EJS_core = game.core;
-  window.EJS_gameName = "Super Mario Bros.";
+  window.EJS_gameName = game.title;
   window.EJS_color = "#0064ff";
   window.EJS_startOnLoaded = true;
   window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
