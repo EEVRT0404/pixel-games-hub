@@ -1,4 +1,4 @@
-const CACHE_NAME = "pixel-party-v6";
+const CACHE_NAME = "pixel-party-v7";
 const CORE_ASSETS = [
   "./",
   "./index.html",

@@ -47,6 +47,15 @@ button {
   z-index: 20;
 }
 
+body.game-active .topbar,
+body.game-active .stars {
+  display: none !important;
+}
+
+body.game-active {
+  overflow: hidden;
+}
+
 .brand {
   display: flex;
   align-items: center;

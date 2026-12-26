@@ -124,6 +124,7 @@ function renderGameRoute() {
     stopGame();
     document.body.classList.remove("game-active");
     document.querySelector(".topbar")?.removeAttribute("hidden");
+    document.querySelector(".stars")?.removeAttribute("hidden");
     document.querySelector("main")?.removeAttribute("hidden");
     document.querySelector(".game-route")?.remove();
     if (modal.open) modal.close();
@@ -135,6 +136,7 @@ function renderGameRoute() {
     stopGame();
     navigateRoute("home");
     document.querySelector(".topbar")?.removeAttribute("hidden");
+    document.querySelector(".stars")?.removeAttribute("hidden");
     document.querySelector("main")?.removeAttribute("hidden");
     document.querySelector(".game-route")?.remove();
     return;
@@ -144,7 +146,9 @@ function renderGameRoute() {
   currentGeneration = routeGeneration;
   document.body.classList.add("game-active");
 
-  document.querySelector(".topbar").hidden = true;
+  const topbar = document.querySelector(".topbar");
+  if (topbar) topbar.hidden = true;
+  document.querySelector(".stars")?.setAttribute("hidden", "");
   document.querySelector("main").hidden = true;
   if (modal.open) modal.close();
 
