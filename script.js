@@ -27,6 +27,21 @@ const games = [
     theme: "emulator-nes",
     description: "Super Mario Bros. 3（NES）。載入原始遊戲或選擇其他授權 NES ROM。",
   },
+  {
+    id: 3,
+    title: "Super Mario Bros. 2",
+    imageUrl: "images/super-mario-bros-2.png",
+    route: "game-o-nes-smb2",
+    category: "Nintendo Entertainment System",
+    core: "nes",
+    accept: ".nes,.zip",
+    romUrl: "games/Super%20Mario%20Bros.%202%20(USA)%20(Rev%201).nes",
+    rating: 4.5,
+    players: "ROM",
+    theme: "emulator-nes",
+    description: "Super Mario Bros. 2（NES）。載入原始遊戲或選擇其他授權 NES ROM。",
+  }
+
 ];
 
 const gameGrid = document.querySelector("#gameGrid");
