@@ -54,6 +54,34 @@ const games = [
     players: "ROM",
     theme: "emulator-sfc",
     description: "Super Mario All-Stars（SFC）。載入原始遊戲或選擇其他授權 SFC ROM。",
+  },
+  {
+    id: 5,
+    title: "Super Mario World",
+    imageUrl: "images/super-mario-world.png",
+    route: "game-o-sfc-smw",
+    category: "Super Famicom / Super Nintendo",
+    core: "snes",
+    accept: ".sfc,.smc,.zip",
+    romUrl: "games/Super%20Mario%20World%20(USA).sfc",
+    rating: 4.5,
+    players: "ROM",
+    theme: "emulator-sfc",
+    description: "Super Mario World（SFC）。載入原始遊戲或選擇其他授權 SFC ROM。",
+  },
+  {
+    id: 6,
+    title: "Mario Bros.",
+    imageUrl: "images/mario-bros.png",
+    route: "game-o-mario-bros",
+    category: "Nintendo Entertainment System",
+    core: "nes",
+    accept: ".nes,.zip",
+    romUrl: "games/Mario%20Bros.%20(USA).nes",
+    rating: 4.0,
+    players: "ROM",
+    theme: "emulator-nes",
+    description: "Mario Bros.（NES）。載入原始遊戲或選擇其他授權 NES ROM。",
   }
 
 ];
@@ -248,7 +276,7 @@ function loadEmulator(game, romUrl) {
   window.EJS_player = "#emulatorPlayer";
   window.EJS_core = game.core;
   window.EJS_gameName = game.title;
-  window.EJS_color = "#0064ff";
+  window.EJS_color = "#1E90FF";
   window.EJS_startOnLoaded = true;
   window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
   window.EJS_gameUrl = romUrl;
@@ -1006,7 +1034,7 @@ function startClassicGame(game) {
   window.EJS_core = game.core;
   window.EJS_gameName = game.title;
   window.EJS_gameUrl = selectedRomUrl || game.romUrl;
-  window.EJS_color = "#0064ff";
+  window.EJS_color = "#1E90FF";
   window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
   window.EJS_startOnLoaded = true;
 
